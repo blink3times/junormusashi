@@ -3,13 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>武藤潤 vs 武蔵国 | JUN VISION TEST</title>
+    <title>武藤潤 or 武蔵国 | JUN VISION TEST</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: DotGothic16 (Pixel/Y2K) & Noto Sans JP & Orbitron -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@500;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+
+<meta name="description" content="1ミス即終了の視覚テスト。極小1.5pxの視力検査と、残像を切る動体視力で「武藤潤」と「武蔵国」を見分けよう。満点で「潤だ✨️」解放！" />
+
+<!-- OGP -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://junormusashi.blink3times.workers.dev/" />
+<meta property="og:title" content="武藤潤 or 武蔵国 | JUN VISION TEST" />
+<meta property="og:description" content="1ミス即終了の視覚テスト。極小1.5pxと超高速の「武藤潤」「武蔵国」を見分けよう！" />
+<meta property="og:image" content="https://junormusashi.blink3times.workers.dev/ogp.png" />
+<meta property="og:site_name" content="武藤潤 or 武蔵国" />
+
+<!-- X (Twitter) Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="武藤潤 or 武蔵国 | JUN VISION TEST" />
+<meta name="twitter:description" content="極小1.5px＆高速の「武藤潤」と「武蔵国」を見分けよう。満点で「潤だ✨️」！" />
+<meta name="twitter:image" content="https://junormusashi.blink3times.workers.dev/ogp.png" />
+
+<!-- ブラウザテーマカラー（赤） -->
+<meta name="theme-color" content="#E60033" />
+
 
     <script>
         tailwind.config = {
@@ -197,6 +217,25 @@
             );
             pointer-events: none;
         }
+
+html, body {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.y2k-btn {
+    touch-action: manipulation;
+}
+
+/* ノッチ・ホームバー配慮（必要な場合） */
+body {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 text-y2kSlate">
@@ -227,7 +266,7 @@
                         満点で「潤だ✨️」解放！
                     </div>
                     <h1 class="font-pixel text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-y2kSlate">
-                        <span class="text-junRed">武藤潤</span> <span class="text-gray-400 text-2xl sm:text-3xl">vs</span> <span class="text-gray-700">武蔵国</span>
+                        <span class="text-junRed">武藤潤</span> <span class="text-gray-400 text-2xl sm:text-3xl">or</span> <span class="text-gray-700">武蔵国</span>
                     </h1>
                     <p class="font-jp text-xs sm:text-sm text-gray-600 font-medium">
                         1回ミス・時間切れで即終了の視覚テスト。<br class="sm:hidden">極小1.5px＆超高速の「武藤潤」と「武蔵国」を見分けよう！
@@ -387,16 +426,26 @@
                 </div>
 
                 <!-- アクションボタン -->
-                <div class="w-full max-w-md flex flex-col gap-2.5">
-                    <button id="btn-copy" type="button" class="y2k-btn bg-y2kSlate hover:bg-gray-700 text-white rounded-xl py-3 px-4 font-pixel text-sm sm:text-base flex items-center justify-center gap-2">
-                        <span>📋</span> 結果をコピーしてXでシェア
-                    </button>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button id="btn-retry" type="button" class="y2k-btn bg-junRedLight hover:bg-junRed hover:text-white text-y2kSlate rounded-xl py-3 px-2 font-pixel text-sm font-bold">
-                            もう一度
+                <div class="w-full max-w-md flex flex-col gap-3">
+                    <!-- 主役：リトライ（赤）＋ タイトルへ（グレー） -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button id="btn-retry" type="button" class="col-span-2 y2k-btn bg-junRed hover:bg-junRedDark text-white rounded-xl py-4 px-4 font-pixel text-base sm:text-lg font-bold flex items-center justify-center gap-2">
+                            <span>↻</span> もう一度プレイ
                         </button>
-                        <button id="btn-to-title" type="button" class="y2k-btn bg-gray-200 hover:bg-gray-300 text-y2kSlate rounded-xl py-3 px-2 font-pixel text-sm font-bold">
+                        <button id="btn-to-title" type="button" class="y2k-btn bg-gray-200 hover:bg-gray-300 text-y2kSlate rounded-xl py-4 px-2 font-pixel text-sm sm:text-base font-bold">
                             タイトルへ
+                        </button>
+                    </div>
+
+                    <!-- サブ：Xシェア（白地＋黒枠/影）＋ コピー（薄赤＋黒枠/影） -->
+                    <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+                        <button id="btn-share-x" type="button" class="bg-white hover:bg-gray-100 text-y2kSlate border-2 border-y2kSlate rounded-lg py-2 px-3 font-pixel text-xs sm:text-sm font-bold shadow-[2px_2px_0_#2D3138] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition flex items-center justify-center gap-1.5">
+                            <span class="font-cyber text-xs leading-none">𝕏</span>
+                            <span>Xでシェア</span>
+                        </button>
+                        <button id="btn-copy" type="button" class="bg-junRedLight hover:bg-[#ffd6df] text-[#1E3A8A] border-2 border-[#2D3138] rounded-lg py-2 px-3 font-pixel text-xs sm:text-sm font-bold shadow-[2px_2px_0_#2D3138] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition flex items-center justify-center gap-1.5">
+                            <span class="leading-none">📋</span>
+                            <span>コピー</span>
                         </button>
                     </div>
                 </div>
@@ -412,7 +461,7 @@
         <!-- フッター -->
         <footer class="bg-gray-100 border-t-2 border-y2kSlate px-4 py-1.5 flex items-center justify-between text-[10px] sm:text-xs font-pixel text-gray-500">
             <span>COLOR: <span class="text-junRed font-bold">RED</span></span>
-            <span>MUTOU vs MUSASHI</span>
+            <span>MUTOU or MUSASHI</span>
         </footer>
     </div>
 
@@ -1054,7 +1103,7 @@
                     title.textContent = comment;
                     state.lastShareText =
                         perfectPrefix +
-                        '武藤潤 vs 武蔵国 視力検査モード\n' +
+                        '武藤潤 or 武蔵国 視力検査モード\n' +
                         '推定視力：' + acuity + '（' + comment + '）\n' +
                         '正答数：' + state.correctCount + '/' + STATIC_LEVELS.length + '\n' +
                         'https://junormusashi.blink3times.workers.dev/';
@@ -1074,7 +1123,7 @@
                     title.textContent = comment;
                     state.lastShareText =
                         perfectPrefix +
-                        '武藤潤 vs 武蔵国 動体視力モード\n' +
+                        '武藤潤 or 武蔵国 動体視力モード\n' +
                         'ランク：' + rank + '（' + comment + '）\n' +
                         '正答数：' + c + '/' + DYNAMIC_TOTAL_QUESTIONS + '｜最高コンボ：' + state.maxCombo + '\n' +
                         'https://junormusashi.blink3times.workers.dev/';
@@ -1082,12 +1131,23 @@
             }
 
             /* クリップボードコピー（iFrameでも安全なexecCommand使用） */
+            function showCopyToast(message) {
+                copyToast.textContent = message;
+                copyToast.classList.remove('hidden');
+                clearTimeout(showCopyToast._timer);
+                showCopyToast._timer = setTimeout(function () {
+                    copyToast.classList.add('hidden');
+                }, 2200);
+            }
+
+            /* クリップボードコピーのみ（iFrameでも安全なexecCommand使用） */
             function copyShareText() {
                 initAudio();
                 playTone('click');
 
+                const text = state.lastShareText || '武藤潤 or 武蔵国 https://junormusashi.blink3times.workers.dev/';
                 const textArea = document.createElement('textarea');
-                textArea.value = state.lastShareText;
+                textArea.value = text;
                 textArea.style.position = 'fixed';
                 textArea.style.left = '-9999px';
                 textArea.style.opacity = '0';
@@ -1097,17 +1157,27 @@
 
                 try {
                     document.execCommand('copy');
-                    copyToast.classList.remove('hidden');
-                    setTimeout(function () {
-                        copyToast.classList.add('hidden');
-                    }, 2200);
+                    showCopyToast('クリップボードにコピーしました！');
                 } catch (err) {
-                    // コピー失敗時はコンソール出力のみ
                     console.error('Copy failed:', err);
                 } finally {
                     document.body.removeChild(textArea);
                 }
             }
+
+            /* Xの投稿画面を開くだけ */
+            function openXShare() {
+                initAudio();
+                playTone('click');
+
+                const text = state.lastShareText || '武藤潤 or 武蔵国 https://junormusashi.blink3times.workers.dev/';
+                const intentUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+                window.open(intentUrl, '_blank', 'noopener,noreferrer');
+            }
+
+            document.getElementById('btn-copy').addEventListener('click', copyShareText);
+            document.getElementById('btn-share-x').addEventListener('click', openXShare);
+
 
             /* =========================================================
              *  イベントリスナー登録（重複・未定義なし）
