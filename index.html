@@ -230,7 +230,7 @@
                         <span class="text-junRed">武藤潤</span> <span class="text-gray-400 text-2xl sm:text-3xl">vs</span> <span class="text-gray-700">武蔵国</span>
                     </h1>
                     <p class="font-jp text-xs sm:text-sm text-gray-600 font-medium">
-                        1回ミス・時間切れで即終了の視覚テスト。<br class="sm:hidden">極小2px＆超高速の「武藤潤」と「武蔵国」を見分けよう！
+                        1回ミス・時間切れで即終了の視覚テスト。<br class="sm:hidden">極小1.5px＆超高速の「武藤潤」と「武蔵国」を見分けよう！
                     </p>
                 </div>
 
@@ -242,7 +242,7 @@
                                 <span>👁️</span> 視力検査モード
                             </div>
                             <div class="text-xs sm:text-sm font-medium opacity-85 mt-0.5">
-                                STATIC VISION｜全10問・18px→最小2px・各問5.0秒
+                                STATIC VISION｜全10問・16px→最小1.5px・各問5.0秒
                             </div>
                         </div>
                         <span class="font-cyber text-lg font-extrabold group-hover:translate-x-1 transition-transform">GO→</span>
@@ -515,16 +515,16 @@
 
             // 視力検査モード全10段階（ぼかしなし・サイズのみ縮小：18px→2px）
             const STATIC_LEVELS = [
-                { acuity: '0.8',  fontSize: 18 },
-                { acuity: '1.0',  fontSize: 14 },
-                { acuity: '1.2',  fontSize: 11 },
-                { acuity: '1.5',  fontSize: 9  },
-                { acuity: '1.8',  fontSize: 7  },
-                { acuity: '2.0',  fontSize: 6  },
-                { acuity: '2.5',  fontSize: 5  },
-                { acuity: '3.0',  fontSize: 4  },
-                { acuity: '4.0',  fontSize: 3  },
-                { acuity: '測定不能', fontSize: 2 }
+                { acuity: '0.8',  fontSize: 16 },
+                { acuity: '1.0',  fontSize: 12 },
+                { acuity: '1.2',  fontSize: 9 },
+                { acuity: '1.5',  fontSize: 7  },
+                { acuity: '1.8',  fontSize: 5  },
+                { acuity: '2.0',  fontSize: 4  },
+                { acuity: '2.5',  fontSize: 3  },
+                { acuity: '3.0',  fontSize: 2.5  },
+                { acuity: '4.0',  fontSize: 2  },
+                { acuity: '測定不能', fontSize: 1.5 }
             ];
 
             const STATIC_TIME_LIMIT_MS = 5000;
@@ -575,7 +575,7 @@
 
             /* 動体視力モードの1問あたり制限時間（3.0秒 → 最短1.8秒） */
             function getDynamicTimeLimitMs() {
-                return Math.max(1800, 3000 - state.combo * 85 - state.questionIndex * 45);
+                return Math.max(1450, 2600 - state.combo * 85 - state.questionIndex * 55);
             }
 
             /* 画面切り替え */
@@ -841,56 +841,83 @@
                 const boxWidth = stageBox.clientWidth || 320;
                 const boxHeight = stageBox.clientHeight || 220;
 
-                // フォントサイズ：序盤30px → 終盤22px程度
-                const baseFontSize = Math.max(22, 30 - Math.floor(state.questionIndex * 0.55));
-                // 通過時間：序盤0.45s → 終盤0.15s〜0.28sレベル
-                const durationMs = Math.max(150, 450 - state.questionIndex * 18 - state.combo * 8);
-                const direction = Math.random() < 0.5 ? 1 : -1;
+                // フォントサイズ：序盤27px → 終盤19px程度
+                const baseFontSize = Math.max(19, 27 - Math.floor(state.questionIndex * 0.6));
+                // 通過時間：序盤280ms → 最短95ms
+                const durationMs = Math.max(95, 280 - state.questionIndex * 14 - state.combo * 6);
 
-                // ランダム複合ギミック
-                const useSlope   = Math.random() < 0.55;
-                const useWave    = Math.random() < (0.35 + state.questionIndex * 0.03);
-                const useShrink  = Math.random() < (0.40 + state.questionIndex * 0.03);
-                const useFlicker = Math.random() < 0.50;
+                function createRoundConfig() {
+                    const dir = Math.random() < 0.5 ? 1 : -1;
+                    const useSlope = Math.random() < 0.55;
+                    const useWave = Math.random() < (0.35 + state.questionIndex * 0.03);
+                    const useShrink = Math.random() < (0.40 + state.questionIndex * 0.03);
+                    const useFlicker = Math.random() < 0.50;
 
-                const startX = direction === 1 ? -140 : boxWidth + 30;
-                const endX = direction === 1 ? boxWidth + 40 : -150;
-                const baseY = Math.floor(40 + Math.random() * Math.max(24, boxHeight - 96));
-                const slopeY = useSlope ? (Math.random() < 0.5 ? 1 : -1) * (55 + Math.random() * 35) : 0;
-                const flickerCenter = 0.28 + Math.random() * 0.44;
+                    return {
+                        startX: dir === 1 ? -140 : boxWidth + 30,
+                        endX: dir === 1 ? boxWidth + 40 : -150,
+                        baseY: Math.floor(40 + Math.random() * Math.max(24, boxHeight - 96)),
+                        slopeY: useSlope ? (Math.random() < 0.5 ? 1 : -1) * (55 + Math.random() * 35) : 0,
+                        useSlope: useSlope,
+                        useWave: useWave,
+                        wavePhase: Math.random() * Math.PI * 2,
+                        useShrink: useShrink,
+                        useFlicker: useFlicker,
+                        flickerCenter: 0.28 + Math.random() * 0.44,
+                        color: Math.random() < 0.5 ? '#E60033' : '#2D3138'
+                    };
+                }
+
+                let round = createRoundConfig();
+                let startTime = performance.now();
+                let blankUntil = 0;
 
                 dynamicTarget.textContent = state.currentAnswer;
                 dynamicTarget.style.fontSize = baseFontSize + 'px';
-                dynamicTarget.style.top = baseY + 'px';
-                dynamicTarget.style.color = Math.random() < 0.5 ? '#E60033' : '#2D3138';
+                dynamicTarget.style.top = round.baseY + 'px';
+                dynamicTarget.style.color = round.color;
                 dynamicTarget.style.opacity = '1';
-
-                let startTime = performance.now();
 
                 function step(now) {
                     if (!state.isPlaying || state.mode !== 'dynamic') return;
-                    let t = (now - startTime) / durationMs;
-                    if (t > 1) {
-                        startTime = now;
-                        t = 0;
+
+                    if (blankUntil > now) {
+                        dynamicTarget.style.opacity = '0';
+                        state.animFrameId = requestAnimationFrame(step);
+                        return;
                     }
 
-                    const posX = startX + (endX - startX) * t;
+                    const elapsed = now - startTime;
+                    if (elapsed >= durationMs) {
+                        dynamicTarget.style.opacity = '0';
+                        blankUntil = now + 60;
+                        startTime = now + 60;
+                        round = createRoundConfig();
+                        dynamicTarget.textContent = state.currentAnswer;
+                        dynamicTarget.style.fontSize = baseFontSize + 'px';
+                        dynamicTarget.style.top = round.baseY + 'px';
+                        dynamicTarget.style.color = round.color;
+                        state.animFrameId = requestAnimationFrame(step);
+                        return;
+                    }
+
+                    const t = elapsed / durationMs;
+                    const posX = round.startX + (round.endX - round.startX) * t;
                     let posYOffset = 0;
                     let scale = 1;
                     let opacity = 1;
 
-                    if (useSlope) {
-                        posYOffset += (t - 0.5) * slopeY;
+                    if (round.useSlope) {
+                        posYOffset += (t - 0.5) * round.slopeY;
                     }
-                    if (useWave) {
-                        posYOffset += Math.sin(t * Math.PI * 4) * 34;
+                    if (round.useWave) {
+                        posYOffset += Math.sin(t * Math.PI * 4 + round.wavePhase) * 34;
                     }
-                    if (useShrink) {
+                    if (round.useShrink) {
                         scale = Math.max(0.42, 1.0 - t * 0.58);
                     }
-                    if (useFlicker) {
-                        const dist = Math.abs(t - flickerCenter);
+                    if (round.useFlicker) {
+                        const dist = Math.abs(t - round.flickerCenter);
                         if (dist < 0.14) {
                             opacity = 0.18 + (dist / 0.14) * 0.82;
                         }
@@ -1019,7 +1046,7 @@
                     mainVal.textContent = acuity;
 
                     let comment = 'ルーペを用意してもう一度挑戦！';
-                    if (isPerfect) comment = '2px完全制覇！究極の潤ウォッチャー';
+                    if (isPerfect) comment = '1.5px完全制覇！究極の潤ウォッチャー';
                     else if (state.correctCount >= 8) comment = '顕微鏡レベルの鋭い観察眼！';
                     else if (state.correctCount >= 5) comment = 'かなりの選球眼の持ち主！';
                     else if (state.correctCount >= 2) comment = '画面に近づいて目を凝らそう！';
@@ -1030,7 +1057,7 @@
                         '武藤潤 vs 武蔵国 視力検査モード\n' +
                         '推定視力：' + acuity + '（' + comment + '）\n' +
                         '正答数：' + state.correctCount + '/' + STATIC_LEVELS.length + '\n' +
-                        '#武藤潤vs武蔵国 #JUN_VISION';
+                        'https://junormusashi.blink3times.workers.dev/';
                 } else {
                     badge.textContent = 'DYNAMIC VISION RESULT';
                     label.textContent = '動体視力ランク';
@@ -1050,7 +1077,7 @@
                         '武藤潤 vs 武蔵国 動体視力モード\n' +
                         'ランク：' + rank + '（' + comment + '）\n' +
                         '正答数：' + c + '/' + DYNAMIC_TOTAL_QUESTIONS + '｜最高コンボ：' + state.maxCombo + '\n' +
-                        '#武藤潤vs武蔵国 #JUN_VISION';
+                        'https://junormusashi.blink3times.workers.dev/';
                 }
             }
 
